@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure HTML & CSS Catch Game</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0b091f;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+      /* CSS Counter keeps track of the score automatically */
+      counter-reset: score;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #00f0ff;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    /* Game Arena */
+    .arena {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      height: 420px;
+      margin: 0 auto 20px;
+      background:
+        linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        #120e2e;
+      background-size: 40px 40px;
+      border: 2px solid #7b3ff2;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(123, 63, 242, 0.35);
+      cursor: crosshair;
+    }
+
+    /* Hide the actual checkboxes */
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    /* When a target is clicked (checked), add 1 to score and hide it */
+    input[type="checkbox"]:checked {
+      counter-increment: score;
+    }
+
+    input[type="checkbox"]:checked + label {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.8);
+    }
+
+    /* Target Styling */
+    .target {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: radial-gradient(circle, #ff2e7e, #7b3ff2);
+      box-shadow: 0 0 18px #ff2e7e;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s, opacity 0.25s;
+    }
+
+    .target:hover {
+      box-shadow: 0 0 24px #00f0ff;
+    }
+
+    /* Different moving paths and speeds for each target */
+    .t1 { top: 20%; left: 10%; animation: move1 3.8s infinite alternate ease-in-out; }
+    .t2 { top: 65%; left: 20%; animation: move2 3.2s infinite alternate ease-in-out; }
+    .t3 { top: 35%; left: 75%; animation: move3 2.9s infinite alternate ease-in-out; }
+    .t4 { top: 15%; left: 50%; animation: move4 4.1s infinite alternate ease-in-out; }
+    .t5 { top: 75%; left: 60%; animation: move5 3.5s infinite alternate ease-in-out; }
+    .t6 { top: 45%; left: 40%; animation: move6 2.6s infinite alternate ease-in-out; }
+
+    @keyframes move1 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(260px, 120px); }
+    }
+    @keyframes move2 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(300px, -180px); }
+    }
+    @keyframes move3 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(-280px, 140px); }
+    }
+    @keyframes move4 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(-180px, 220px); }
+    }
+    @keyframes move5 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(-220px, -210px); }
+    }
+    @keyframes move6 {
+      from { transform: translate(0, 0); }
+      to   { transform: translate(180px, -120px); }
+    }
+
+    /* Scoreboard using CSS counter() */
+    .scoreboard {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 99px;
+      background-color: #1c1642;
+      border: 2px solid #00f0ff;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .scoreboard::after {
+      content: counter(score) " / 6";
+      color: #ffb000;
+      margin-left: 8px;
+    }
+
+    /* Reset Button */
+    .reset-btn {
+      display: inline-block;
+      margin-left: 12px;
+      padding: 12px 24px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff2e7e, #7b3ff2);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .reset-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Neon Target Clicker</h1>
+  <p>Click all 6 moving targets to score 6 / 6. Built with 100% pure HTML &amp; CSS (no JavaScript).</p>
+
+  <div class="arena">
+    <input type="checkbox" id="t1">
+    <label for="t1" class="target t1">🎯</label>
+
+    <input type="checkbox" id="t2">
+    <label for="t2" class="target t2">⭐</label>
+
+    <input type="checkbox" id="t3">
+    <label for="t3" class="target t3">⚡</label>
+
+    <input type="checkbox" id="t4">
+    <label for="t4" class="target t4">💎</label>
+
+    <input type="checkbox" id="t5">
+    <label for="t5" class="target t5">🔥</label>
+
+    <input type="checkbox" id="t6">
+    <label for="t6" class="target t6">🚀</label>
+  </div>
+
+  <div>
+    <div class="scoreboard">Score:</div>
+    <a href="" class="reset-btn">Play Again</a>
+  </div>
+
+</body>
+</html>

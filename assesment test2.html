@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Card</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e8e8ee;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        /* Main Heading */
+        .heading {
+            background-color: #333344;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            width: 350px;
+            background-color: #d7f5f3;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Profile Image */
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        /* Student Name */
+        .name {
+            background-color: #555566;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        /* Student Details */
+        .details {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            margin: 15px 0;
+            color: #444;
+            font-size: 15px;
+        }
+
+        .about-button {
+            width: 100%;
+            background-color: #555566;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .about-text {
+            color: #555;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 400px) {
+            .profile-card {
+                width: 100%;
+            }
+
+            .heading {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 class="heading">4. Student Profile Card</h2>
+
+    <div class="profile-card">
+
+        <img src="Screenshot 2026-12-30 114105.png"
+             alt="Student Photo" class="profile-img">
+
+        <h2 class="name">Garv Tyagi</h2>
+
+        <div class="details">
+            <p>🪪 &nbsp; Student ID: 2026B01011058</p>
+            <p>🎓 &nbsp; Branch: CSE, AKTU</p>
+            <p>✉️ &nbsp; Email: garvtyagi2008@gmail.com</p>
+        </div>
+
+        <button class="about-button" type="button">About Me</button>
+        <p class="about-text">Passionate about coding and learning new technologies.</p>
+
+    </div>
+
+</body>
+</html>
